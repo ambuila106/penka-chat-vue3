@@ -1,0 +1,237 @@
+/* Chat Root Container */
+.penka-chat-root {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+}
+
+/* Floating Action Button */
+.penka-fab {
+  min-width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  border: none;
+  background: #f97316; /* naranja */
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  transition: transform 0.2s, box-shadow 0.2s, width 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  white-space: nowrap;
+}
+
+.penka-fab:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.penka-fab:active {
+  transform: scale(0.95);
+}
+
+.penka-fab-text {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.penka-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.penka-close {
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Chat Panel */
+.penka-panel {
+  position: absolute;
+  right: 0;
+  bottom: 72px;
+  width: min(360px, calc(100vw - 32px));
+  height: 70vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.18);
+  overflow: hidden;
+}
+
+/* Header */
+.penka-header {
+  padding: 12px 14px;
+  background: #f3f4f6;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.penka-header-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.penka-header-text {
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+}
+
+.penka-header-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.penka-header-separator {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0 2px;
+}
+
+.penka-header-name {
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+}
+
+/* Messages Container */
+.penka-messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  background: #fafafa;
+}
+
+.penka-empty {
+  color: #9ca3af;
+  text-align: center;
+  margin-top: 24px;
+}
+
+/* Message Item */
+.penka-message {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.penka-sender {
+  font-size: 12px;
+  color: #374151;
+  margin-bottom: 2px;
+}
+
+/* Message Bubble */
+.penka-bubble {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 85%;
+  color: white;
+  padding: 8px 10px;
+  border-radius: 10px;
+  word-break: break-word;
+  align-self: flex-start;
+}
+
+.penka-bubble.mine {
+  background: #22c55e; /* verde */
+  border-radius: 10px 10px 2px 10px;
+  align-self: flex-end;
+}
+
+.penka-bubble.other {
+  background: #e5e7eb; /* gris */
+  color: #111827;
+  border-radius: 10px 10px 10px 2px;
+  align-self: flex-start;
+}
+
+.penka-message.mine .penka-sender,
+.penka-message.mine .penka-time {
+  text-align: right;
+  align-self: flex-end;
+}
+
+.penka-text {
+  font-size: 14px;
+  flex: 1 1 auto;
+  white-space: pre-wrap;
+}
+
+.penka-meta {
+  font-size: 11px;
+  opacity: 0.8;
+  white-space: nowrap;
+  align-self: flex-end;
+  text-align: right;
+}
+
+/* Input Form */
+.penka-input {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid #e5e7eb;
+  background: white;
+}
+
+.penka-input input {
+  flex: 1;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.penka-input input:focus {
+  outline: none;
+  border-color: #f97316;
+}
+
+.penka-input input:disabled {
+  background: #f3f4f6;
+  cursor: not-allowed;
+}
+
+.penka-input button {
+  padding: 10px 12px;
+  background: #f97316;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.penka-input button:hover:not(:disabled) {
+  background: #ea580c;
+}
+
+.penka-input button[disabled] {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .penka-panel {
+    right: -8px;
+    width: calc(100vw - 16px);
+    height: 75vh;
+  }
+}
+

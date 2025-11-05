@@ -1,0 +1,55 @@
+{
+  "name": "@penka/chat-vue3",
+  "version": "1.0.0",
+  "description": "Componente de chat grupal flotante para Vue 3 con soporte para localStorage",
+  "type": "module",
+  "main": "./dist/penka-chat-vue3.cjs.js",
+  "module": "./dist/penka-chat-vue3.es.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/penka-chat-vue3.es.js",
+      "require": "./dist/penka-chat-vue3.cjs.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./style": "./src/styles/chat.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "vue3",
+    "chat",
+    "floating-chat",
+    "group-chat",
+    "localstorage",
+    "component",
+    "penka"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "peerDependencies": {
+    "vue": "^3.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc && vite build",
+    "build:lib": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.22"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.1.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.8",
+    "vue-tsc": "^2.0.0"
+  }
+}
