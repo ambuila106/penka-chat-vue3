@@ -73,12 +73,30 @@
   padding: 12px 14px;
   background: #f3f4f6;
   border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .penka-header-content {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.penka-connection-status {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.penka-connection-status.connected {
+  opacity: 1;
+}
+
+.penka-connection-status:not(.connected) {
+  opacity: 0.5;
 }
 
 .penka-header-text {

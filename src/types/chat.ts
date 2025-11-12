@@ -3,6 +3,12 @@ export interface ChatMessage {
   text: string
   ts: number
   user?: string
+  penkaId: string
+}
+
+export interface Penka {
+  id: string
+  name?: string
 }
 
 export interface StorageKeys {

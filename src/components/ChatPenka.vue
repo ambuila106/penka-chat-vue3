@@ -22,7 +22,11 @@
           <span class="penka-header-text">Chat by</span>
           <img :src="iconUrl" alt="Penka" class="penka-header-logo" />
           <span class="penka-header-separator">-</span>
-          <span class="penka-header-name">{{ penkaName }}</span>
+          <span class="penka-header-name">{{ penkaName || penka.name || 'Chat Penka' }}</span>
+        </div>
+        <div class="penka-connection-status" :class="{ connected: isConnected }">
+          <span v-if="isConnected">🟢</span>
+          <span v-else>🔴</span>
         </div>
       </header>
 
@@ -66,18 +70,20 @@ import { ref, computed, onMounted, nextTick, watch } from 'vue'
 import { useChat, useUsername, useChatUI } from '../composables'
 import { storageService } from '../services'
 import { formatTime } from '../utils'
+import type { Penka } from '../types/chat'
 import UsernameForm from './UsernameForm.vue'
 import iconUrl from '../assets/icon.png'
 import '../styles/chat.css'
 
 interface Props {
   username?: string
+  penka: Penka
   penkaName?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   username: undefined,
-  penkaName: 'Chat Penka'
+  penkaName: undefined
 })
 
 // Inicializar composables
@@ -93,10 +99,13 @@ const showUsernameForm = computed(() => {
 })
 
 const listRef = ref<HTMLDivElement | null>(null)
-const { messages, draft, canSend, loadMessages, send, isMine, scrollToBottom } = useChat(
+const penkaId = computed(() => props.penka.id)
+const { messages, draft, canSend, isConnected, loadMessages, send, isMine, scrollToBottom } = useChat(
   storageService,
   currentUsername,
-  listRef
+  listRef,
+  penkaId,
+  true // useSocket = true
 )
 
 // Handlers
@@ -118,7 +127,7 @@ function handleSend(): void {
 
 // Lifecycle
 onMounted(() => {
-  loadMessages()
+  // loadMessages() ya no es necesario, se carga automáticamente desde el servidor
   
   // Si no viene username por prop, pedirlo en cada carga de página
   if (!props.username) {

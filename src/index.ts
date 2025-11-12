@@ -10,14 +10,20 @@ export { default as UsernameForm } from './components/UsernameForm.vue'
 export { useChat, useUsername, useChatUI } from './composables'
 
 // Exportar servicios
-export { storageService, LocalStorageService, type IStorageService } from './services'
+export { 
+  storageService, 
+  LocalStorageService, 
+  type IStorageService,
+  socketService,
+  SocketService
+} from './services'
 
 // Exportar utilidades
 export { formatTime, formatDate, formatDateTime } from './utils'
 
 // Exportar tipos
-export type { ChatMessage } from './types/chat'
+export type { ChatMessage, Penka } from './types/chat'
 
-// Importar estilos
+// Importar estilos para que se incluyan en el build
 import './styles/chat.css'
 

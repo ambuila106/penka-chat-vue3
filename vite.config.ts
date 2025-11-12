@@ -17,14 +17,21 @@ export default defineConfig({
     },
     rollupOptions: {
       // Externalizar dependencias que no deben ser empaquetadas
-      external: ['vue'],
+      external: ['vue', 'socket.io-client'],
       output: {
         globals: {
-          vue: 'Vue'
+          vue: 'Vue',
+          'socket.io-client': 'io'
+        },
+        assetFileNames: (assetInfo) => {
+          if (assetInfo.name === 'style.css' || assetInfo.name?.endsWith('.css')) {
+            return 'style.css'
+          }
+          return assetInfo.name || 'asset'
         }
       }
     },
-    // Generar tipos
-    outDir: 'dist'
+    outDir: 'dist',
+    cssCodeSplit: false // Incluir CSS en un solo archivo
   }
 })

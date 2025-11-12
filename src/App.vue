@@ -1,7 +1,10 @@
 <template>
   <main>
     <!-- Ejemplo sin props: el componente pedirá el username -->
-    <ChatPenka username="testi" penkaName="Chat Penka" />
+    <ChatPenka 
+      username="ambu" 
+      :penka="{ id: 'penka-1', name: 'Arg - bol' }" 
+    />
     
     <!-- Ejemplo con props: username y nombre de penka personalizados -->
     <!-- <ChatPenka username="ambu" penkaName="Mi Penka Personalizada" /> -->

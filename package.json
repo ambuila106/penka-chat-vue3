@@ -1,7 +1,7 @@
 {
-  "name": "@penka/chat-vue3",
+  "name": "penka-chat-vue3",
   "version": "1.0.0",
-  "description": "Componente de chat grupal flotante para Vue 3 con soporte para localStorage",
+  "description": "Componente de chat grupal flotante para Vue 3 con Socket.IO y soporte para múltiples penkas",
   "type": "module",
   "main": "./dist/penka-chat-vue3.cjs.js",
   "module": "./dist/penka-chat-vue3.es.js",
@@ -12,11 +12,10 @@
       "require": "./dist/penka-chat-vue3.cjs.js",
       "types": "./dist/index.d.ts"
     },
-    "./style": "./src/styles/chat.css"
+    "./style": "./dist/style.css"
   },
   "files": [
     "dist",
-    "src",
     "README.md"
   ],
   "keywords": [
@@ -24,9 +23,10 @@
     "chat",
     "floating-chat",
     "group-chat",
-    "localstorage",
+    "socket.io",
+    "penka",
     "component",
-    "penka"
+    "realtime"
   ],
   "author": "",
   "license": "MIT",
@@ -35,22 +35,24 @@
     "url": ""
   },
   "peerDependencies": {
-    "vue": "^3.0.0"
+    "vue": "^3.0.0",
+    "socket.io-client": "^4.8.0"
   },
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc && vite build",
+    "build": "vue-tsc --declaration --emitDeclarationOnly && vite build",
     "build:lib": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prepublishOnly": "npm run build"
   },
-  "dependencies": {
-    "vue": "^3.0.0"
-  },
+  "dependencies": {},
   "devDependencies": {
     "@types/node": "^24.10.0",
     "@vitejs/plugin-vue": "^5.1.4",
     "typescript": "^5.6.3",
     "vite": "^5.4.8",
-    "vue-tsc": "^2.0.0"
+    "vue": "^3.0.0",
+    "vue-tsc": "^2.0.0",
+    "socket.io-client": "^4.8.1"
   }
 }
